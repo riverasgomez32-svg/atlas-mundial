@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://atlas-mundial.vercel.app/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://atlas-mundial.vercel.app/pais/MEX</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atlas-mundial.vercel.app/pais/USA</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atlas-mundial.vercel.app/pais/JPN</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atlas-mundial.vercel.app/pais/DEU</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atlas-mundial.vercel.app/pais/EGY</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atlas-mundial.vercel.app/pais/AUS</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+﻿import { useState, useMemo } from 'react';
 import { SearchBar } from '../molecules/SearchBar';
 import { RegionFilter } from '../molecules/RegionFilter';
 import { CountryCard } from '../molecules/CountryCard';
@@ -33,19 +33,22 @@ export function CountryExplorer({ countries = [], loading = false, error = null 
   };
 
   if (loading) return <Spinner text="Cargando países del mundo..." />;
-
   if (error) {
     return (
-      <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--danger)' }}>
+      <div role="alert" style={{ textAlign: 'center', padding: '2rem', color: 'var(--danger)' }}>
         <p>{error}</p>
       </div>
     );
   }
 
   const visibleCountries = filtered.slice(0, visibleCount);
+  const liveMessage =
+    filtered.length === 0
+      ? 'No se encontraron países con esos criterios.'
+      : 'Mostrando ' + visibleCountries.length + ' de ' + filtered.length + ' países.';
 
   return (
-    <section style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <section aria-label="Explorador de países" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
         <SearchBar
           query={query}
@@ -54,11 +57,12 @@ export function CountryExplorer({ countries = [], loading = false, error = null 
         />
         <RegionFilter region={region} onRegionChange={handleRegionChange} />
       </div>
-
+      <div role="status" aria-live="polite" className="sr-only">
+        {liveMessage}
+      </div>
       <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
         Mostrando <strong>{visibleCountries.length}</strong> de <strong>{filtered.length}</strong> países
       </p>
-
       {filtered.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--muted)' }}>
           No se encontraron países con esos criterios.
@@ -76,7 +80,6 @@ export function CountryExplorer({ countries = [], loading = false, error = null 
           ))}
         </div>
       )}
-
       {visibleCount < filtered.length && (
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '0.5rem' }}>
           <Button variant="secondary" onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}>
