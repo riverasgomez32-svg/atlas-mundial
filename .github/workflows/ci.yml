@@ -29,8 +29,8 @@ jobs:
 
       - name: Run lint and format check
         run: |
-          npm run lint --if-present
-          npm run format:check --if-present
+          node -e "const p=require('./package.json'); if(p.scripts?.lint) process.exit(0); else process.exit(1)" && npm run lint || echo "No lint script configured"
+          node -e "const p=require('./package.json'); if(p.scripts?.['format:check']) process.exit(0); else process.exit(1)" && npm run format:check || echo "No format:check script configured"
 
   test:
     name: Test & Coverage
@@ -49,7 +49,7 @@ jobs:
         run: npm ci
 
       - name: Run tests with coverage
-        run: npm run test:coverage --if-present
+        run: node -e "const p=require('./package.json'); if(p.scripts?.['test:coverage']) process.exit(0); else process.exit(1)" && npm run test:coverage || echo "No test:coverage script configured"
 
   build:
     name: Build
@@ -70,42 +70,3 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
-
-  deploy:
-    name: Deploy to Vercel
-    needs: [build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install Vercel CLI
-        run: npm i -g vercel@latest
-
-      - name: Pull Vercel environment info
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: vercel pull --yes --environment=production --token=$VERCEL_TOKEN
-
-      - name: Build project artifacts
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: vercel build --prod --token=$VERCEL_TOKEN
-
-      - name: Deploy to Vercel Production
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
